@@ -1,0 +1,204 @@
+/* CSS Variables & Theme Definitions */
+:root {
+  --font-primary: 'Outfit', sans-serif;
+  --font-display: 'Playfair Display', serif;
+  
+  /* Shared Defaults */
+  --transition-slow: 0.8s cubic-bezier(0.25, 0.8, 0.25, 1);
+  --transition-medium: 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+  --transition-fast: 0.2s ease;
+  
+  --safe-area-inset: 20px;
+}
+
+/* 1. Teja's Theme: Neon Cyber Space (Midnight Blue & Electric Cyan) */
+.theme-teja {
+  --bg-primary: #03001e;
+  --bg-secondary: #0a0b2e;
+  --bg-gradient: linear-gradient(135deg, #03001e 0%, #7303c0 50%, #ec38bc 100%);
+  --theme-gradient: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+  --accent-color: #00f2fe;
+  --accent-glow: rgba(0, 242, 254, 0.35);
+  --text-main: #b9e1ff;
+  --text-bright: #ffffff;
+  --card-bg: rgba(10, 12, 35, 0.65);
+  --card-border: rgba(0, 242, 254, 0.2);
+  --scrollbar-track: #050515;
+  --scrollbar-thumb: #00f2fe;
+  --particle-color: rgba(0, 242, 254, 0.15);
+}
+
+/* 2. Vyshnavi's Theme: Vibrant Sunset Dream (Plum, Magenta & Sunset Amber) */
+.theme-vyshnavi {
+  --bg-primary: #12001c;
+  --bg-secondary: #27002b;
+  --bg-gradient: linear-gradient(135deg, #12001c 0%, #4d002a 50%, #9e0031 100%);
+  --theme-gradient: linear-gradient(135deg, #ff0844 0%, #ffb199 100%);
+  --accent-color: #ff0844;
+  --accent-glow: rgba(255, 8, 68, 0.35);
+  --text-main: #ffd1df;
+  --text-bright: #ffffff;
+  --card-bg: rgba(43, 8, 38, 0.65);
+  --card-border: rgba(255, 8, 68, 0.2);
+  --scrollbar-track: #17001c;
+  --scrollbar-thumb: #ff0844;
+  --particle-color: rgba(255, 8, 68, 0.15);
+}
+
+/* 3. Combined Theme: Iridescent Nebula (Deep Royal Purple, Soft Amethyst & Warm Champagne) */
+.theme-combined {
+  --bg-primary: #0d001a;
+  --bg-secondary: #1f0c3a;
+  --bg-gradient: linear-gradient(135deg, #0d001a 0%, #290849 50%, #4d054d 100%);
+  --theme-gradient: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 50%, #fcd9e5 100%);
+  --accent-color: #fbc2eb;
+  --accent-glow: rgba(251, 194, 235, 0.4);
+  --text-main: #ecd2ff;
+  --text-bright: #ffffff;
+  --card-bg: rgba(24, 11, 45, 0.7);
+  --card-border: rgba(161, 140, 209, 0.25);
+  --scrollbar-track: #0e041d;
+  --scrollbar-thumb: #a18cd1;
+  --particle-color: rgba(251, 194, 235, 0.15);
+}
+
+/* Global Reset & Base Styling */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-primary);
+  background-color: var(--bg-primary);
+  color: var(--text-main);
+  overflow-x: hidden;
+  transition: background-color var(--transition-slow), color var(--transition-medium);
+  min-height: 100vh;
+}
+
+/* Typography styling */
+h1, h2, h3, h4 {
+  font-family: var(--font-primary);
+  font-weight: 800;
+  color: var(--text-bright);
+  letter-spacing: -0.02em;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+  transition: background var(--transition-slow);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 5px;
+  border: 2px solid var(--scrollbar-track);
+  transition: background var(--transition-slow);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  filter: brightness(1.2);
+}
+
+/* Utilities */
+.glass-panel {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-radius: 24px;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  transition: background var(--transition-medium), border var(--transition-medium), transform var(--transition-medium), box-shadow var(--transition-medium);
+}
+
+.text-gradient {
+  background: var(--theme-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  transition: background var(--transition-slow);
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 28px;
+  font-size: 16px;
+  font-weight: 600;
+  font-family: var(--font-primary);
+  color: #ffffff;
+  background: var(--theme-gradient);
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  box-shadow: 0 4px 15px var(--accent-glow);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), filter var(--transition-fast);
+  text-decoration: none;
+  gap: 8px;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px var(--accent-glow);
+  filter: brightness(1.1);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+/* Custom animations */
+@keyframes float {
+  0% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(1deg); }
+  100% { transform: translateY(0px) rotate(0deg); }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulse-glow {
+  0% { box-shadow: 0 0 10px var(--accent-glow); }
+  50% { box-shadow: 0 0 25px var(--accent-glow); }
+  100% { box-shadow: 0 0 10px var(--accent-glow); }
+}
+
+/* Keyframes for sliding and fading in */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-glow {
+  animation: pulse-glow 3s infinite ease-in-out;
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 1s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+}
